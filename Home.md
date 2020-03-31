@@ -134,7 +134,7 @@ None
 ### * **Data Params**
 Body raw JSON
 {
-  “studentId”:[Integer]
+  “studentId”:[Integer],
   “subjectId”:[Integer]
 }
   
@@ -159,7 +159,7 @@ Postman
 POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/enrollInClass
 Body raw JSON
 {
-  “studentId”:”1”
+  “studentId”:”1”,
   “subjectId”:”2”
 }
 
@@ -178,7 +178,7 @@ CURL
 	"subjectId":[integer],
 	"date":[String format mm/dd/yyyy],
 	"time":[String format HH:MM]
-}
+        }
   
 ### * **Success Response:**
     * **Code:** 200 <br />
@@ -212,7 +212,7 @@ Body raw JSON
 	"subjectId":”1”,
 	"date":”12/12/2020”,
 	"time":”16:30”
-
+}
 CURL
   < curl -i -H "Accept: application/json" -H "Content-Type:application/json" -X POST --data "{\"studentId\": \"1\", \"subjectId\": \"1\", \"date\":\"23/03/2020\", \"time\":\"16:30\"}" " http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/scheduleMeeting "
 
