@@ -205,7 +205,7 @@ CURL
 ### * **Sample Call:**
 Postman
 
-PUT http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/scheduleMeeting
+POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/scheduleMeeting
 
 Body raw JSON
 {"studentId":”1”,
