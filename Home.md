@@ -1,15 +1,19 @@
 **Title**
-  Students Tutoring service Apllication facilitates students to register for the service, enroll for the class and schedule the classes.
+  Students Tutoring service Application facilitates students to register for the service, enroll for the class and schedule the classes.
 
 * **URL**
 
   http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/
 
 * **Method: printAllStudents**
+
     GET 
+
 *  **URL Params**
+
    <_None_> `
 * **Data Params**
+
   <None_>
 * **Success Response:**
     * **Code:** 200 <br />
