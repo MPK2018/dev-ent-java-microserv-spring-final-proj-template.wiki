@@ -156,7 +156,7 @@ Body raw JSON
 ### * **Sample Call:**
 Postman
 
-POST
+POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/enrollInClass
 Body raw JSON
 {
   “studentId”:”1”
