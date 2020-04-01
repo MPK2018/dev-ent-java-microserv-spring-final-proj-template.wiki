@@ -86,7 +86,7 @@ CURL
    
 ###* **Data Params**
 Postman 
-PUT http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/RegisterStudent
+POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/RegisterStudent
 
 Body raw JSON
 {
@@ -105,12 +105,12 @@ Body raw JSON
 
 
   * **Code:** 409 Conflict <br />
-    **Content:** `{ error : "You are already registered, Please enroll for the class" }`
+    **Content:** `{ error: "You are already registered, Please enroll for the class" }`
 
 ###* **Sample Call:**
 Postman 
 
-PUT http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/RegisterStudent
+POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/RegisterStudent
 
 Body raw JSON
 {
@@ -197,9 +197,6 @@ CURL
   	  **Content:** `{ error : Please enter date as mm/dd/yyyy")
 	* **Code:** 400 Bad Request <br />
    	 **Content:** `{ error : Please enter Time in 24 hour Format HH:MM")
-
-
-
 
   
 ### * **Sample Call:**
