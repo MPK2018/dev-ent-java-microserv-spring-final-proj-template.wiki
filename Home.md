@@ -29,12 +29,11 @@
 	 <None>
 
 ### * **Sample Call:**
-Postman 
 
+Postman 
 GET  http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/printAllStudents
 
 CURL 
-
  <curl http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/printAllStudents> 
   
 ### * **Sample Output:**
@@ -63,16 +62,14 @@ StudentId   Name                                                Email           
   "lastName":"[String]" 
 
 ### * **Data Params**
-	<None>
+	<_None_>
 
 ### * **Success Response:**
   
     * **Code:** 200 <br />
 
-    **List Of All the Students** 
-StudentId   Name                                            Email                       Phone Number
-14          John Jonson                                         Johntommy1@Jermy.com        408-555-1212
-16          Tracy Jonson                                        Tracy@Jermy.com             408-555-1212 `{ Student Record }`
+    **Content:** List Of All the Students 
+
  
 ### * **Error Response:**
 
@@ -81,12 +78,14 @@ StudentId   Name                                            Email               
 
   
 ### * **Sample Call:**
+
 PostMan 
 GET   http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/getStudentsByLastname?lastName=Johnson
 
 <CURL  “GET   http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/getStudentsByLastname?lastName=Johnson”>
 
 ###  * **Sample Output **
+
 StudentId   Name                                                Email                  	     Phone Number
 14          John Jonson                                         Johntommy1@Jermy.com        408-555-1212
 16          Tracy Jonson                                        Tracy@Jermy.com         	    408-555-1212
@@ -98,34 +97,33 @@ StudentId   Name                                                Email           
   
 	### *  **URL Params**
 
-	<none>
+	<_none_>
    
 	###* **Data Params**
 
-Postman 
-
-Body raw JSON
-{
+       Postman 
+       Body raw JSON
+      {
 	"firstName":"[String]",
 	"lastName":"[String]",
 	"email":"[String format $#@$#.com]",
 	"phoneNumber":"[String format ###-###-####]"
-}
+      }
 
 ###* **Success Response:**
 
     * **Code:** 200 <br />
 
-    ** "Rows updated:"** `{ Student Record }`
+    **Content** "Rows updated:" `{ Student Record }`
  
   * **Code:** 409 Conflict <br />
+
     **Content:** `{ error: "You are already registered, Please enroll for the class" }`
 
 ###* **Sample Call:**
+
 Postman 
-
 POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/RegisterStudent
-
 Body raw JSON
 {
 	"firstName":"Tommy21",
@@ -135,7 +133,6 @@ Body raw JSON
 }
 
 CURL
-
   <curl -i -H "Accept: application/json" -H "Content-Type:application/json" -X POST --data "{\"firstName\": \"Jack\", \"lastName\": \"Smith\", \"email\":\"jacksmith@gmail.com\", \"phoneNumber\":\"408-555-2323\"}" " http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/registerStudent "> 
 
 ###  * **Sample Output **
@@ -153,28 +150,23 @@ StudentId   Name                                                Email           
   
 	### *  **URL Params**
 
-	<none>
+	<_none_>
    
 	###* **Data Params**
 
-<none>
-
-Postman 
-
-POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/updateStudent
-
-Body raw JSON
-{
+      Postman 
+      Body raw JSON
+      {
 	studentId":"[int]",
 	“email":"[String format $#@$#.com]",
 	"phoneNumber":"[String format ###-###-####]"
-}
+      }
 
 ###* **Success Response:**
 
     * **Code:** 200 <br />
 
-    Rows updated: updated student details 
+    **Content:** {Rows updated: updated student details }
 
 ###* **Error Response:**
 
@@ -183,8 +175,8 @@ Body raw JSON
     **Content:** `{ error: "Record Not Found" }`
 
 ###* **Sample Call:**
-Postman 
 
+Postman 
 POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/updateStudent
 
 Body raw JSON
@@ -211,32 +203,31 @@ StudentId   Name                                                Email           
   
 	### *  **URL Params**
 
-	<none>
+	<_none_>
    
 	###* **Data Params**
 
-Postman 
-
-Body raw JSON
-{
+       Postman 
+      Body raw JSON
+      {
 	studentId":"[int]"
-}
+      }
 
 ###* **Success Response:**
 
     * **Code:** 200 <br />
 
-    Rows updated: updated {student details }
+   **Content:** {Rows updated: updated {student details }
 
 ###* **Error Response:**
 
   * **Code:** 404 not found <br />
+
     **Content:** `{ error: "Record Not Found" }`
 
 ###* **Sample Call:**
 
 Postman 
-
 POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/deleteStudent
 
 Body raw JSON
@@ -264,11 +255,11 @@ StudentId   Name                                                Email           
   
 ### *  **URL Params**
 
-None
+<_None_>
 
 ### * **Data Params**
-Postman
 
+Postman
 Body raw JSON
 {
   “studentId”:[Integer],
@@ -278,23 +269,27 @@ Body raw JSON
 ### * **Success Response:**
 
   	 **Code:** 200 <br />
- 	 **Record Added succesfully** `{ Rows updated: 1}`
+ 	 **Content:** `{Record Added succesfully: Rows updated: 1}`
 
 
  ### * **Error Response:**
 
 	 **Code:** 409 Conflict <br />
+
  	 **Content:** `{ error : "You have enrolled for this class" }`
 
 	 **Code:** 424Failed Dependency <br />
+
 	 **Content:** `{ error : " Student is not registered Please Register" }`
 
 	 **Code:** 424Failed Dependency <br />
-	    **Content:** `{ error : " Subject is not offered  (prints list of all subjects)
+	       
+         **Content:** `{ error : " Subject is not offered  (prints list of all subjects)
 		1, Math , 2, Science, 3, Language, ….." }`
 
 
 ### * **Sample Call:**
+
 Postman
 
 POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/enrollInClass
@@ -309,7 +304,7 @@ CURL
 
 ###  * **Sample Output **
 
-	You are succesfully enrolled in the class
+	You are successfully enrolled in the class
 
 
 #* **Meeting API
@@ -319,9 +314,12 @@ CURL
  POST 
   
 ### *  **URL Params**
+       
+       <_none_>
 
 ### * **Data Params** 
 
+Postman
 Body raw JSON
 	{"studentId":[integer],
 	"subjectId":[integer],
@@ -332,30 +330,36 @@ Body raw JSON
 ### * **Success Response:**
 
     * **Code:** 200 <br />
-    **Record Added succesfully** `{ Meeting scheduled : 03/23/2000 at  5:30}`
+
+   **Content:** `{Meeting scheduled : 03/23/2000 at  5:30}`
  
 ### * **Error Response:**
 
 	  * **Code:** 409 CONFLICT <br />
+
     	**Content:** `{ error: " You have scheduled this Meeting choose different time" }`
 
 	* **Code:** 424Failed Dependency <br />
+
   	  **Content:** `{ error : " Student is not registered Please Register" }`
 
 	* **Code:** 424Failed Dependency <br />
-	    **Content:** `{ error: " Subject is not offered  (prints list of all subjects)
 
+	    **Content:** `{ error: " Subject is not offered  (prints list of all subjects)
 		1, Math, 2, Science, 3, Language, ….." }`
 
 
 	* **Code:** 400 Bad Request <br />
+
   	  **Content:** `{ error : Please enter date as mm/dd/yyyy")
 
 	* **Code:** 400 Bad Request <br />
+
    	 **Content:** `{ error : Please enter Time in 24 hour Format HH:MM")
 
   
 ### * **Sample Call:**
+
 Postman
 
 POST http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/scheduleMeeting
@@ -386,21 +390,21 @@ GET
 ### * **Success Response:**
 
     * **Code:** 200 <br />
-    ** `{ List of all the meetings for a student}`
+
+    **Content:**  `{ List of all the meetings for a student}`
  
 ### * **Error Response:**
 
 	  * **Code:** 400 Bad request <br />
+
     	**Content:** ‘{Record not found’}
 	    
 ### * **Sample Call:**
 
 Postman
-
 GET http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/getMeetingScheduleForStudent?studentId=1
 
 CURL 
-
   < curl  http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/getMeetingScheduleForStudent?studentId=1
 
 ### * **Sample Output:**
@@ -424,20 +428,20 @@ Post
 ### * **Success Response:**
 
     * **Code:** 200 <br />
-    ** `{ List of all the meetings for a student}`
+
+    **Content:**  `{ List of all the meetings for a student}`
  
 ### * **Error Response:**
 
 	  * **Code:** 400 Bad request <br />
+
     	**Content:** ‘{Record not found’}
 	    
 ### * **Sample Call:**
 
 Postman
-
 GET http://ec2-52-42-165-6.us-west-2.compute.amazonaws.com:8080/My-spring-proj-template/deleteSchedule
 Body raw JSON
-
 {
 	"scheduleId":"31"
 }
